@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Hotel Booking Dashboard</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="topbar">
+
+    <span>Hotel Booking - Dashboard</span>
+
+    <a href="{{ url_for('logout') }}">
+        Logout ({{ session['user'] }})
+    </a>
+
+</div>
+
+<div class="container">
+
+    <h2>Welcome to Hotel Booking System</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Total Bookings</h3>
+            <h2>{{ total_bookings }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Advance</h3>
+            <h2>₹ {{ total_advance }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Today's Bookings</h3>
+            <h2>{{ today_bookings }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>WhatsApp Pending</h3>
+            <h2>{{ pending_whatsapp }}</h2>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Manage Hotel Bookings</h3>
+
+        <div class="grid">
+
+            <div>
+                <h3>Advance Booking</h3>
+                <p>Create new advance bookings and send WhatsApp messages.</p>
+                <a href="{{ url_for('booking') }}">
+                    <button type="button">New Booking</button>
+                </a>
+            </div>
+
+            <div>
+                <h3>Booking Reports</h3>
+                <p>View booking details and filter booking reports.</p>
+                <a href="{{ url_for('reports') }}">
+                    <button type="button">View Reports</button>
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

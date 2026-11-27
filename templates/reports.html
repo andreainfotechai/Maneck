@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booking Reports</title>
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="topbar">
+    <span>Hotel Booking - Reports</span>
+    <a href="{{ url_for('logout') }}">
+        Logout ({{ session['user'] }})
+    </a>
+</div>
+
+<div class="container">
+
+    <div class="card">
+        <a href="{{ url_for('dashboard') }}">Dashboard</a> |
+        <a href="{{ url_for('booking') }}">Booking</a> |
+        <a href="{{ url_for('reports') }}">Reports</a>
+    </div>
+
+    <div class="card">
+        <h3>Booking Reports</h3>
+
+        <form method="get"
+              action="{{ url_for('reports') }}"
+              class="grid">
+
+            <div>
+                <label>From Date</label>
+                <input type="date" name="from_date"
+                       value="{{ request.args.get('from_date', '') }}">
+            </div>
+
+            <div>
+                <label>To Date</label>
+                <input type="date" name="to_date"
+                       value="{{ request.args.get('to_date', '') }}">
+            </div>
+
+            <div>
+                <label>Branch</label>
+                <select name="branch">
+                    <option value="">All Branches</option>
+                    {% for br in branches %}
+                        <option value="{{ br }}"
+                        {% if request.args.get('branch') == br %}selected{% endif %}>
+                            {{ br }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="full">
+                <button type="submit">Search Report</button>
+            </div>
+
+        </form>
+    </div>
+
+    <div class="card">
+
+        <h3>Booking Details</h3>
+
+        <div class="table-wrap">
+            <table>
+                <tr>
+                    <th>Rec</th>
+                    <th>Date</th>
+                    <th>Guest</th>
+                    <th>Place</th>
+                    <th>Phone</th>
+                    <th>Room</th>
+                    <th>Type</th>
+                    <th>Advance</th>
+                    <th>Branch</th>
+                    <th>WhatsApp</th>
+                </tr>
+
+                {% for b in bookings %}
+                <tr>
+                    <td>{{ b.recno }}</td>
+                    <td>{{ b.bookdate.strftime('%d-%m-%Y') }}</td>
+                    <td>{{ b.guestname }}</td>
+                    <td>{{ b.place }}</td>
+                    <td>{{ b.phoneno }}</td>
+                    <td>{{ b.roomno }}</td>
+                    <td>{{ b.roomtype }}</td>
+                    <td>{{ b.advanceamount }}</td>
+                    <td>{{ b.branch }}</td>
+                    <td>{{ b.wa_status or 'Pending' }}</td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="10">No records found</td>
+                </tr>
+                {% endfor %}
+
+            </table>
+        </div>
+
+    </div>
+
+</div>
+</body>
+</html>

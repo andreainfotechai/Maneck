@@ -1,0 +1,27 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #eef2f5; color: #14283a; }
+.topbar { background: #14283a; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; font-size: 18px; }
+.topbar a { color: #fff; text-decoration: none; font-size: 15px; }
+.container { max-width: 1100px; margin: 20px auto; padding: 0 16px; }
+.card { background: #fff; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+.card h3 { margin-top: 0; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.grid .full { grid-column: 1 / -1; }
+label { display: block; font-size: 13px; margin-bottom: 4px; color: #2e4a62; }
+input, select { width: 100%; padding: 9px; border: 1px solid #b9c7d3; border-radius: 4px; font-size: 14px; }
+input[readonly] { background: #eef2f5; }
+button { background: #c0362c; color: #fff; border: 0; padding: 10px 22px; border-radius: 4px; font-size: 15px; cursor: pointer; }
+button.small { padding: 5px 10px; font-size: 13px; background: #2e4a62; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 8px; border-bottom: 1px solid #dde5ec; text-align: left; white-space: nowrap; }
+th { background: #eef2f5; }
+.tag { padding: 3px 8px; border-radius: 10px; font-size: 12px; background: #ddd; }
+.tag.sent { background: #cdeccd; } .tag.failed { background: #f6cccc; }
+.msg { padding: 10px 14px; border-radius: 4px; margin-bottom: 14px; }
+.msg.success { background: #cdeccd; } .msg.error { background: #f6cccc; }
+.login-page { display: flex; align-items: center; justify-content: center; height: 100vh; }
+.login-box { background: #fff; padding: 30px; width: 320px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+.login-box h2 { margin-top: 0; text-align: center; }
+.login-box input { margin-bottom: 14px; } .login-box button { width: 100%; }
+@media (max-width: 800px) { .grid { grid-template-columns: repeat(2, 1fr); } }

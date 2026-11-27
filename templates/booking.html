@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Advance Booking</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="topbar">
+
+    <span>Hotel Booking - Advance Booking</span>
+
+    <a href="{{ url_for('logout') }}">
+        Logout ({{ session['user'] }})
+    </a>
+
+</div>
+
+
+<div class="container">
+
+    <!-- FLASH MESSAGES -->
+
+    {% with msgs = get_flashed_messages(with_categories=true) %}
+
+        {% for cat, m in msgs %}
+
+            <div class="msg {{ cat }}">
+                {{ m }}
+            </div>
+
+        {% endfor %}
+
+    {% endwith %}
+
+
+    <!-- NEW BOOKING -->
+
+    <div class="card">
+
+        <h3>New Advance Booking</h3>
+
+        <form method="post"
+              action="{{ url_for('save_booking') }}"
+              class="grid">
+
+
+            <div>
+                <label>Rec No</label>
+
+                <input type="text"
+                       value="{{ next_rec }}"
+                       readonly>
+            </div>
+
+
+            <div>
+                <label>Date</label>
+
+                <input type="date"
+                       name="bookdate"
+                       value="{{ today }}"
+                       required>
+            </div>
+
+
+            <div>
+                <label>Guest Name</label>
+
+                <input type="text"
+                       name="guestname"
+                       required>
+            </div>
+
+
+            <div>
+                <label>Place</label>
+
+                <input type="text"
+                       name="place">
+            </div>
+
+
+            <div>
+                <label>Phone No (10 digits)</label>
+
+                <input type="text"
+                       name="phoneno"
+                       pattern="[0-9]{10}"
+                       maxlength="10"
+                       required>
+            </div>
+
+
+            <div>
+                <label>Room No</label>
+
+                <input type="text"
+                       name="roomno"
+                       required>
+            </div>
+
+
+            <div>
+                <label>Room Type</label>
+
+                <select name="roomtype" required>
+
+                    <option value="">-- Select Room Type --</option>
+
+                    {% for t in room_types %}
+
+                        <option value="{{ t }}">
+                            {{ t }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+            </div>
+
+
+            <div>
+                <label>Advance Amount</label>
+
+                <input type="number"
+                       name="advanceamount"
+                       min="0"
+                       step="0.01"
+                       value="0"
+                       required>
+            </div>
+
+
+            <div>
+                <label>Branch</label>
+
+                <select name="branch" required>
+
+                    <option value="">-- Select Branch --</option>
+
+                    {% for br in branch %}
+
+                        <option value="{{ br }}">
+                            {{ br }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+            </div>
+
+
+            <div class="full">
+
+                <button type="submit">
+                    Save &amp; Send WhatsApp
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- RECENT BOOKINGS -->
+
+    <div class="card">
+
+        <h3>Recent Bookings</h3>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <tr>
+                    <th>Rec</th>
+                    <th>Date</th>
+                    <th>Guest</th>
+                    <th>Place</th>
+                    <th>Phone</th>
+                    <th>Room</th>
+                    <th>Type</th>
+                    <th>Advance</th>
+                    <th>Branch</th>
+                    <th>WhatsApp</th>
+                    <th>Action</th>
+                </tr>
+
+
+                {% for b in bookings %}
+
+                <tr>
+
+                    <td>{{ b.recno }}</td>
+
+                    <td>
+                        {{ b.bookdate.strftime('%d-%m-%Y') }}
+                    </td>
+
+                    <td>{{ b.guestname }}</td>
+
+                    <td>{{ b.place }}</td>
+
+                    <td>{{ b.phoneno }}</td>
+
+                    <td>{{ b.roomno }}</td>
+
+                    <td>{{ b.roomtype }}</td>
+
+                    <td>{{ b.advanceamount }}</td>
+
+                    <td>{{ b.branch }}</td>
+
+                    <td>
+
+                        <span class="tag {{ (b.wa_status or 'Pending')|lower }}">
+                            {{ b.wa_status or 'Pending' }}
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <form method="post"
+                              action="{{ url_for('resend', recno=b.recno) }}">
+
+                            <button class="small" type="submit">
+                                Resend
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="11">
+                        No bookings yet
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
